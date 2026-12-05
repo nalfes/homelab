@@ -2,21 +2,40 @@
   "$schema": "https://docs.renovatebot.com/renovate-schema.json",
   "dependencyDashboard": true,
   "kubernetes": {
-    "managerFilePatterns": ["/\\.yaml$/"]
+    "managerFilePatterns": [
+      "/\\.yaml$/"
+    ]
   },
   "flux": {
-    "managerFilePatterns": ["/\\.yaml$/"]
+    "managerFilePatterns": [
+      "/\\.yaml$/"
+    ]
   },
   "packageRules": [
     {
       "description": "kube-prometheus-stack releases several times a week: batch it into one PR, Monday before 06:00",
-      "matchPackageNames": ["kube-prometheus-stack"],
-      "schedule": ["* 0-5 * * 1"]
+      "matchPackageNames": [
+        "kube-prometheus-stack"
+      ],
+      "schedule": [
+        "* 0-5 * * 1"
+      ]
+    },
+    {
+      "description": "FORGEJO stick to LTS version",
+      "matchPackageNames": [
+        "data.forgejo.org/forgejo/forgejo"
+      ],
+      "allowedVersions": "<16"
     },
     {
       "description": "Renovate releases almost daily: batch its own image the same way",
-      "matchPackageNames": ["renovate/renovate"],
-      "schedule": ["* 0-5 * * 1"]
+      "matchPackageNames": [
+        "renovate/renovate"
+      ],
+      "schedule": [
+        "* 0-5 * * 1"
+      ]
     }
   ]
 }
