@@ -1,0 +1,60 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: forgejo
+spec:
+  replicas: 1
+  strategy:
+    type: Recreate
+  selector:
+    matchLabels:
+      app: forgejo
+  template:
+    metadata:
+      labels:
+        app: forgejo
+    spec:
+      securityContext:
+        runAsNonRoot: true
+        fsGroup: 1000
+        runAsUser: 1000
+        runAsGroup: 1000
+
+      containers:
+        - name: forgejo
+          image: data.forgejo.org/forgejo/forgejo:13.0.3-rootless
+
+          securityContext:
+            allowPrivilegeEscalation: false
+            capabilities:
+              drop: ["ALL"]
+
+          ports:
+            - containerPort: 3000
+            - containerPort: 2222
+          resources:
+            requests:
+              memory: 256Mi
+              cpu: 100m
+            limits:
+              memory: 1Gi
+
+          envFrom:
+            - configMapRef:
+                name: forgejo-configmap
+            # - secretRef:
+            #    name: mealie-container-env
+
+          volumeMounts:
+            - name: forgejo-data
+              mountPath: /data
+            - name: forgejo-config
+              mountPath: /etc/gitea
+
+      volumes:
+        - name: forgejo-data
+          persistentVolumeClaim:
+            claimName: forgejo-data
+        - name: forgejo-config
+          persistentVolumeClaim:
+            claimName: forgejo-config

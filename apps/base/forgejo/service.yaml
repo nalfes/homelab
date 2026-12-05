@@ -1,0 +1,22 @@
+apiVersion: v1
+kind: Service
+metadata:
+  name: forgejo
+spec:
+  ports:
+    - port: 3000
+  selector:
+    app: forgejo
+  type: ClusterIP
+
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: forgejo-ssh
+spec:
+  ports:
+    - port: 2222
+  selector:
+    app: forgejo
+  type: LoadBalancer
