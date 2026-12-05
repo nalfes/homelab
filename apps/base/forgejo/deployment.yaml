@@ -49,7 +49,7 @@ spec:
             - name: forgejo-data
               mountPath: /data
             - name: forgejo-config
-              mountPath: /etc/gitea
+              mountPath: /var/lib/gitea/custom/conf
 
       volumes:
         - name: forgejo-data
