@@ -5,6 +5,7 @@ metadata:
 data:
   TZ: Europe/Oslo
   FORGEJO__actions__ENABLED: "false"
+  FORGEJO__service__DISABLE_REGISTRATION: "true"
   FORGEJO__attachment__PATH: /data/app/attachments
   FORGEJO__database__DB_TYPE: sqlite3
   FORGEJO__database__PATH: /data/app/forgejo.db
