@@ -1,0 +1,44 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: searxng
+spec:
+  replicas: 1
+  strategy:
+    type: Recreate
+  selector:
+    matchLabels:
+      app: searxng
+  template:
+    metadata:
+      labels:
+        app: searxng
+    spec:
+      securityContext:
+        runAsNonRoot: true
+        fsGroup: 911 # www-data group ID
+        runAsUser: 911 # www-data user ID
+        runAsGroup: 911 # www-data group ID
+
+      containers:
+        - name: searxng
+          image: ghcr.io/searxng/searxng:2026.12.6-410179429
+          ports:
+            - containerPort: 8080
+          resources:
+            requests:
+              memory: 256Mi
+              cpu: 100m
+            limits:
+              memory: 1Gi
+
+          securityContext:
+            allowPrivilegeEscalation: false
+            capabilities:
+              drop: ["ALL"]
+
+          envFrom:
+            - configMapRef:
+                name: searxng-configmap
+            - secretRef:
+                name: searxng-container-env
