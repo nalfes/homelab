@@ -19,10 +19,14 @@ spec:
         fsGroup: 911 # www-data group ID
         runAsUser: 911 # www-data user ID
         runAsGroup: 911 # www-data group ID
-
       containers:
         - name: searxng
           image: ghcr.io/searxng/searxng:2026.12.6-410179429
+          volumeMounts:
+            - name: config
+              mountPath: /etc/searxng
+            - name: cache
+              mountPath: /var/cache/searxng
           ports:
             - containerPort: 8080
           resources:
@@ -42,3 +46,8 @@ spec:
                 name: searxng-configmap
             - secretRef:
                 name: searxng-container-env
+      volumes:
+        - name: config
+          emptyDir: {}
+        - name: cache
+          emptyDir: {}
