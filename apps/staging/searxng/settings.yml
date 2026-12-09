@@ -1,0 +1,6 @@
+use_default_settings: true
+server:
+  limiter: false      # no Valkey, home only
+  image_proxy: true   # this is what the secret key signs
+search:
+  safe_search: 0

@@ -5,3 +5,7 @@ resources:
   - ../../base/searxng
   - configmap.yaml
   - ingress.yaml
+configMapGenerator:
+  - name: searxng-settings
+    files:
+      - settings.yml
