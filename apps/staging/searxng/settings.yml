@@ -1,6 +1,8 @@
 use_default_settings: true
 server:
-  limiter: false      # no Valkey, home only
-  image_proxy: true   # this is what the secret key signs
+  limiter: false # no Valkey, home only
+  image_proxy: true # this is what the secret key signs
 search:
   safe_search: 0
+general:
+  contact_url: https://search.lab.claudebelanger.dev
