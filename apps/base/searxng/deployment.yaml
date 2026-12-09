@@ -27,6 +27,9 @@ spec:
               mountPath: /etc/searxng
             - name: cache
               mountPath: /var/cache/searxng
+            - name: searxng-settings
+              mountPath: /etc/searxng/settings.yml
+              subPath: settings.yml
           ports:
             - containerPort: 8080
           resources:
@@ -51,3 +54,6 @@ spec:
           emptyDir: {}
         - name: cache
           emptyDir: {}
+        - name: searxng-settings
+          configMap:
+            name: searxng-settings
